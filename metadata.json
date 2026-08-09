@@ -1,0 +1,6 @@
+{
+  "name": "排队论智能仿真与优化",
+  "description": "基于离散事件仿真的排队论可视化建模、Python沙箱双向验证与AI智能瓶颈优化决策工具。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
