@@ -30,7 +30,7 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
   let inList = false;
 
   return (
-    <div className="space-y-3 text-sm text-gray-700 leading-relaxed font-sans">
+    <div className="space-y-2.5 text-xs text-slate-600 leading-relaxed font-sans">
       {lines.map((line, idx) => {
         const trimmed = line.trim();
 
@@ -38,7 +38,7 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
         if (trimmed.startsWith("### ")) {
           inList = false;
           return (
-            <h4 key={idx} className="text-sm font-bold text-slate-800 mt-4 mb-1.5 flex items-center gap-1.5 border-b border-slate-100 pb-1">
+            <h4 key={idx} className="text-xs font-bold text-slate-800 mt-3 mb-1 flex items-center gap-1.5 border-b border-slate-100 pb-1">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
               {trimmed.slice(4)}
             </h4>
@@ -47,7 +47,7 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
         if (trimmed.startsWith("## ")) {
           inList = false;
           return (
-            <h3 key={idx} className="text-base font-bold text-indigo-900 mt-5 mb-2 border-b border-indigo-100 pb-1">
+            <h3 key={idx} className="text-xs font-bold text-indigo-900 mt-3.5 mb-1.5 border-b border-indigo-100 pb-1">
               {trimmed.slice(3)}
             </h3>
           );
@@ -55,7 +55,7 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
         if (trimmed.startsWith("# ")) {
           inList = false;
           return (
-            <h2 key={idx} className="text-lg font-bold text-indigo-950 mt-6 mb-3">
+            <h2 key={idx} className="text-sm font-bold text-indigo-950 mt-4 mb-2">
               {trimmed.slice(2)}
             </h2>
           );
@@ -66,9 +66,9 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
           inList = true;
           const content = trimmed.slice(2);
           return (
-            <div key={idx} className="flex items-start gap-2 pl-2">
-              <span className="text-indigo-500 select-none mt-1.5 text-xs">•</span>
-              <span className="flex-1">{parseInlineStyles(content)}</span>
+            <div key={idx} className="flex items-start gap-1.5 pl-1.5">
+              <span className="text-indigo-500 select-none mt-1 text-[10px]">•</span>
+              <span className="flex-1 text-xs text-slate-600 leading-relaxed">{parseInlineStyles(content)}</span>
             </div>
           );
         }
@@ -78,9 +78,9 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
         if (numMatch) {
           inList = true;
           return (
-            <div key={idx} className="flex items-start gap-2 pl-2">
-              <span className="text-indigo-600 font-mono font-bold text-xs mt-0.5">{numMatch[1]}.</span>
-              <span className="flex-1">{parseInlineStyles(numMatch[2])}</span>
+            <div key={idx} className="flex items-start gap-1.5 pl-1.5">
+              <span className="text-indigo-600 font-mono font-bold text-[11px] mt-0.5">{numMatch[1]}.</span>
+              <span className="flex-1 text-xs text-slate-600 leading-relaxed">{parseInlineStyles(numMatch[2])}</span>
             </div>
           );
         }
@@ -89,7 +89,7 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
         if (trimmed.startsWith("> ")) {
           inList = false;
           return (
-            <blockquote key={idx} className="pl-4 border-l-4 border-indigo-200 bg-indigo-50/30 py-1.5 my-2 rounded-r-lg text-xs italic text-indigo-900">
+            <blockquote key={idx} className="pl-3 border-l-2 border-indigo-300 bg-indigo-50/40 py-1 my-1.5 rounded-r text-xs italic text-indigo-900">
               {parseInlineStyles(trimmed.slice(2))}
             </blockquote>
           );
@@ -109,7 +109,7 @@ const SimpleMarkdown: React.FC<{ text: string }> = ({ text }) => {
 
         // Normal paragraph
         return (
-          <p key={idx} className="text-slate-600 my-1">
+          <p key={idx} className="text-xs text-slate-600 leading-relaxed my-0.5">
             {parseInlineStyles(trimmed)}
           </p>
         );
@@ -361,14 +361,14 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
   ];
 
   return (
-    <div className="flex flex-col gap-4 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+    <div className="flex flex-col gap-3.5 p-4 bg-white border border-slate-200 rounded-lg shadow-sm">
       {/* Title */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
         <div className="flex items-center gap-2">
-          <BrainCircuit className="w-5 h-5 text-indigo-600 animate-pulse" />
-          <h2 className="text-lg font-bold text-gray-900 tracking-tight font-sans">
+          <BrainCircuit className="w-4 h-4 text-slate-500" />
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
             AI 智能洞察与报告导出
-          </h2>
+          </h3>
         </div>
         <div className="flex items-center gap-2 no-print">
           <button
@@ -380,11 +380,11 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
                 : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50 active:scale-95"
             }`}
           >
-            <Settings className="w-4 h-4" />
+            <Settings className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handlePrint}
-            className="flex items-center gap-1.5 text-xs text-indigo-700 bg-indigo-50 hover:bg-indigo-100 active:scale-95 px-3 py-1.5 rounded-lg border border-indigo-100 font-bold transition-all"
+            className="flex items-center gap-1.5 text-xs text-indigo-700 bg-indigo-50 hover:bg-indigo-100 active:scale-95 px-2.5 py-1.5 rounded-lg border border-indigo-100 font-bold transition-all"
           >
             <Printer className="w-3.5 h-3.5" /> 导出报告
           </button>
@@ -393,21 +393,21 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
 
       {/* Model Configuration Pane */}
       {showSettings && (
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4 shadow-sm animate-fade-in no-print">
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-3 shadow-sm animate-fade-in no-print">
           <div className="flex items-center gap-1.5 pb-1 border-b border-slate-200">
-            <Settings className="w-4 h-4 text-slate-500" />
-            <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">大模型调用参数配置</h3>
+            <Settings className="w-3.5 h-3.5 text-slate-500" />
+            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">大模型调用参数配置</h4>
           </div>
           
           <div className="space-y-3">
             {/* Model select */}
             <div>
-              <label className="block text-2xs font-bold text-slate-500 uppercase mb-1">选择大模型 (LLM)</label>
+              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">选择大模型 (LLM)</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setTempProvider("gemini")}
-                  className={`px-3 py-2 rounded-lg border text-xs font-semibold text-center transition-all ${
+                  className={`px-3 py-1.5 rounded-lg border text-xs font-semibold text-center transition-all ${
                     tempProvider === "gemini"
                       ? "bg-indigo-600 border-indigo-700 text-white shadow-sm"
                       : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
@@ -418,7 +418,7 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
                 <button
                   type="button"
                   onClick={() => setTempProvider("deepseek")}
-                  className={`px-3 py-2 rounded-lg border text-xs font-semibold text-center transition-all ${
+                  className={`px-3 py-1.5 rounded-lg border text-xs font-semibold text-center transition-all ${
                     tempProvider === "deepseek"
                       ? "bg-indigo-600 border-indigo-700 text-white shadow-sm"
                       : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
@@ -431,7 +431,7 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
 
             {/* API Key */}
             <div>
-              <label className="block text-2xs font-bold text-slate-500 uppercase mb-1 flex justify-between items-center">
+              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1 flex justify-between items-center">
                 <span>API-Key (前端浏览器直连)</span>
                 <span className="text-[10px] text-amber-600 font-normal normal-case">仅保存在本地 LocalStorage</span>
               </label>
@@ -456,7 +456,7 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
 
             {/* Custom Endpoint */}
             <div>
-              <label className="block text-2xs font-bold text-slate-500 uppercase mb-1 flex justify-between items-center">
+              <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1 flex justify-between items-center">
                 <span>自定义 API 代理端点 (可选)</span>
               </label>
               <input
@@ -488,11 +488,11 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
 
       {/* No API Key warning banner */}
       {!apiKey && (
-        <div className="bg-rose-50 border border-rose-200/80 rounded-xl p-3.5 flex items-start gap-3 no-print">
+        <div className="bg-rose-50 border border-rose-200/80 rounded-lg p-3 flex items-start gap-2.5 no-print">
           <Key className="w-4 h-4 text-rose-600 shrink-0 mt-0.5 animate-bounce" />
           <div className="flex-1 space-y-1 text-xs">
-            <h4 className="font-bold text-rose-900">⚠️ 未检测到 API-Key 凭证</h4>
-            <p className="text-rose-700 leading-normal">
+            <h4 className="font-bold text-rose-900 text-xs">⚠️ 未检测到 API-Key 凭证</h4>
+            <p className="text-rose-700 leading-normal text-xs">
               为了在 GitHub Pages 部署后直接在浏览器中运行，本项目采用无服务器（Serverless）直连模式。请点击右上角齿轮 ⚙️ 按钮，手工配置您的 API-Key 之后再使用大模型智能诊断与对话框。
             </p>
           </div>
@@ -501,9 +501,9 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
 
       {/* Math PK Formula Banner for non-exponential models */}
       {params.serviceDist === "G" && (
-        <div className="bg-slate-50 border border-slate-100 rounded-xl p-3.5">
+        <div className="bg-slate-50 border border-slate-100 rounded-lg p-3">
           <div className="flex items-center gap-1.5 mb-1 text-xs font-bold text-slate-700">
-            <Sparkles className="w-4 h-4 text-amber-500 animate-spin" />
+            <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin" />
             排队论经典公式：P-K 公式 (Pollaczek-Khinchine Formula)
           </div>
           <div className="text-xs text-slate-600 leading-relaxed space-y-1">
@@ -521,11 +521,11 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
       )}
 
       {/* AI Button & Loading */}
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         {insights ? (
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 relative max-h-[380px] overflow-y-auto shadow-inner">
+          <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 relative max-h-[380px] overflow-y-auto shadow-inner">
             <SimpleMarkdown text={insights} />
-            <div className="mt-4 pt-3 border-t border-slate-200/50 flex justify-between items-center no-print">
+            <div className="mt-3.5 pt-2.5 border-t border-slate-200/50 flex justify-between items-center no-print">
               <span className="text-[10px] text-slate-400">驱动模型：{modelProvider === "gemini" ? "Gemini 2.5 Flash" : "DeepSeek-V4-Pro"}</span>
               <button
                 onClick={fetchAIInsights}
@@ -537,18 +537,18 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
             </div>
           </div>
         ) : (
-          <div className="border border-dashed border-gray-200 rounded-xl p-6 text-center bg-gray-50/50 flex flex-col items-center justify-center gap-3">
-            <BrainCircuit className="w-8 h-8 text-indigo-400 animate-pulse" />
+          <div className="border border-dashed border-slate-200 rounded-lg p-5 text-center bg-slate-50/50 flex flex-col items-center justify-center gap-2.5">
+            <BrainCircuit className="w-7 h-7 text-indigo-400 animate-pulse" />
             <div className="space-y-1">
-              <h3 className="text-xs font-bold text-gray-800">未生成 AI 极限瓶颈诊断</h3>
-              <p className="text-2xs text-gray-500 max-w-sm">
+              <h4 className="text-xs font-bold text-slate-800">未生成 AI 极限瓶颈诊断</h4>
+              <p className="text-[11px] text-slate-500 max-w-sm">
                 点击下方按钮，AI 会根据当前的 Kendall 建模、到达率、服务率、排队数据切片指标，进行 PK 公式理论偏差计算与 marginal-benefit 容量优化估算。
               </p>
             </div>
             <button
               onClick={fetchAIInsights}
               disabled={isLoading || !apiKey}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm active:scale-95 transition-all disabled:bg-indigo-400 disabled:cursor-not-allowed"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm active:scale-95 transition-all disabled:bg-indigo-400 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <>
@@ -567,7 +567,7 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
 
         {/* Error Notification */}
         {error && (
-          <div className="bg-rose-50 border border-rose-100 rounded-xl p-3 flex items-start gap-2.5">
+          <div className="bg-rose-50 border border-rose-100 rounded-lg p-3 flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
             <div className="text-xs text-rose-900 leading-relaxed">
               <span className="font-bold">分析未激活:</span> {error}
@@ -576,9 +576,9 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
         )}
 
         {/* Interactive LLM Q&A Dialogue box */}
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 no-print">
-          <h4 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-            <MessageSquare className="w-4 h-4 text-indigo-600" />
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-2.5 no-print">
+          <h4 className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <MessageSquare className="w-3.5 h-3.5 text-indigo-600" />
             💬 孪生仿真专家在线问答 (Interactive AI Chat)
           </h4>
 
@@ -590,7 +590,7 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
                 type="button"
                 onClick={() => setChatQuery(sug)}
                 disabled={isChatLoading || !apiKey}
-                className="text-[10px] text-indigo-700 bg-indigo-50/60 hover:bg-indigo-100/80 border border-indigo-100/50 px-2.5 py-1 rounded transition-colors text-left font-sans disabled:opacity-50"
+                className="text-[10px] text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100/90 border border-indigo-100/60 px-2 py-0.5 rounded transition-colors text-left font-sans disabled:opacity-50"
               >
                 {sug}
               </button>
@@ -604,25 +604,25 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
               onChange={(e) => setChatQuery(e.target.value)}
               placeholder="请输入您的排队论相关疑问，或点击上方预设常用问题提问..."
               disabled={isChatLoading || !apiKey}
-              className="flex-1 min-h-[50px] max-h-[120px] p-2.5 rounded-lg border border-slate-200 text-xs bg-white text-slate-800 focus:outline-none focus:border-indigo-500 placeholder:text-slate-400 resize-y leading-relaxed disabled:bg-slate-150"
+              className="flex-1 min-h-[48px] max-h-[120px] p-2 rounded-lg border border-slate-200 text-xs bg-white text-slate-800 focus:outline-none focus:border-indigo-500 placeholder:text-slate-400 resize-y leading-relaxed disabled:bg-slate-150"
             />
             <button
               onClick={() => handleSendChat()}
               disabled={isChatLoading || !chatQuery.trim() || !apiKey}
-              className="flex flex-col items-center justify-center px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-2xs active:scale-95 disabled:bg-indigo-400"
+              className="flex flex-col items-center justify-center px-3.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white transition-all shadow-2xs active:scale-95 disabled:bg-indigo-400"
             >
               {isChatLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
               ) : (
-                <Send className="w-4 h-4" />
+                <Send className="w-3.5 h-3.5" />
               )}
-              <span className="text-[9px] font-bold mt-1">提问</span>
+              <span className="text-[9px] font-bold mt-0.5">提问</span>
             </button>
           </div>
 
           {/* Answer display box */}
           {(chatAnswer || chatError) && (
-            <div className="bg-white border border-slate-200 rounded-lg p-4 relative space-y-2 max-h-[300px] overflow-y-auto shadow-2xs animate-fade-in">
+            <div className="bg-white border border-slate-200 rounded-lg p-3 relative space-y-2 max-h-[300px] overflow-y-auto shadow-2xs animate-fade-in">
               <div className="flex justify-between items-center pb-2 border-b border-slate-100">
                 <span className="text-[10px] text-indigo-600 font-bold flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -641,7 +641,7 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
                   {chatError}
                 </div>
               ) : (
-                <div className="pt-1">
+                <div className="pt-0.5">
                   <SimpleMarkdown text={chatAnswer} />
                 </div>
               )}
@@ -650,25 +650,25 @@ export const AIInsights: React.FC<Props> = ({ params, stats, pythonOutput }) => 
         </div>
 
         {/* Dynamic Capacity alternative design */}
-        <div className="bg-indigo-50/30 border border-indigo-100/50 rounded-xl p-4 space-y-3">
-          <h4 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+        <div className="bg-indigo-50/30 border border-indigo-100/50 rounded-lg p-3.5 space-y-2.5">
+          <h4 className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
             Capacity &quot;What-If&quot; 系统容量决策矩阵
           </h4>
-          <div className="grid grid-cols-2 gap-3 text-2xs">
-            <div className="bg-white p-3 rounded-lg border border-indigo-50 shadow-2xs">
-              <span className="font-semibold text-indigo-900 block mb-1">
+          <div className="grid grid-cols-2 gap-2.5 text-xs">
+            <div className="bg-white p-2.5 rounded-lg border border-indigo-50 shadow-2xs">
+              <span className="font-bold text-indigo-900 block mb-1 text-xs">
                 方案 A: 提高服务速度 μ
               </span>
-              <p className="text-gray-500 leading-relaxed">
+              <p className="text-[11px] text-slate-500 leading-relaxed">
                 保持柜台台数不变，通过技术升级将柜台速度提升一倍，根据 PK 模型其平均队列队长 $L_q$ 将大幅削减 75% 以上。
               </p>
             </div>
-            <div className="bg-white p-3 rounded-lg border border-indigo-50 shadow-2xs">
-              <span className="font-semibold text-indigo-900 block mb-1">
+            <div className="bg-white p-2.5 rounded-lg border border-indigo-50 shadow-2xs">
+              <span className="font-bold text-indigo-900 block mb-1 text-xs">
                 方案 B: 合并多个单队列
               </span>
-              <p className="text-gray-500 leading-relaxed">
+              <p className="text-[11px] text-slate-500 leading-relaxed">
                 若有三个单柜台单队列 $M/M/1$，合并为统一大排队 $M/M/3$，可利用服务台互补效应使顾客等待时间降低 60%-85%，减少柜台空闲死角。
               </p>
             </div>

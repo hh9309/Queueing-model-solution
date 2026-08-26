@@ -248,6 +248,9 @@ export default function App() {
                 params={params}
                 simResult={simResult}
                 currentTime={currentTime}
+                maxTime={500}
+                onSeekTime={(t) => setCurrentTime(t)}
+                isPlaying={isPlaying}
               />
 
               {/* Step & Timeline Controller */}

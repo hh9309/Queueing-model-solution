@@ -214,15 +214,13 @@ export const LiveCharts: React.FC<Props> = ({
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
       {/* 1. System Size N(t) Over Time */}
-      <div className="md:col-span-2 flex flex-col gap-3 p-5 bg-white border border-gray-100 rounded-2xl shadow-sm">
+      <div className="md:col-span-2 flex flex-col gap-3.5 p-4 bg-white border border-slate-200 rounded-lg shadow-sm">
         <div className="flex justify-between items-center">
-          <div className="flex items-center gap-1.5">
-            <TrendingUp className="w-4 h-4 text-indigo-600" />
-            <h3 className="text-sm font-bold text-gray-800">
-              系统内顾客数 $N(t)$ 阶梯时序图
-            </h3>
-          </div>
-          <span className="text-[10px] text-gray-400 font-mono">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-slate-500" />
+            系统内顾客数 N(t) 阶梯时序图
+          </h3>
+          <span className="text-[10px] text-slate-400 font-mono">
             切片区间: [{sliceStart.toFixed(0)}s - {sliceEnd.toFixed(0)}s]
           </span>
         </div>
@@ -273,10 +271,12 @@ export const LiveCharts: React.FC<Props> = ({
       </div>
 
       {/* 2. Server Utilization Pie Chart */}
-      <div className="flex flex-col gap-3 p-5 bg-white border border-gray-100 rounded-2xl shadow-sm justify-between">
-        <div className="flex items-center gap-1.5">
-          <PieIcon className="w-4 h-4 text-indigo-600" />
-          <h3 className="text-sm font-bold text-gray-800">柜台累计利用率</h3>
+      <div className="flex flex-col gap-3.5 p-4 bg-white border border-slate-200 rounded-lg shadow-sm justify-between">
+        <div className="flex items-center justify-between">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <PieIcon className="w-4 h-4 text-slate-500" />
+            柜台累计利用率 (Server Utilization)
+          </h3>
         </div>
         <div className="h-44 w-full flex items-center justify-center relative text-xs">
           <ResponsiveContainer width="100%" height="100%">
@@ -301,34 +301,32 @@ export const LiveCharts: React.FC<Props> = ({
             <span className="text-xl font-bold text-indigo-600 font-mono">
               {serverUtilizationPieData[0].value.toFixed(1)}%
             </span>
-            <span className="text-[10px] text-gray-400">平均利用率 ρ</span>
+            <span className="text-[10px] text-slate-400">平均利用率 ρ</span>
           </div>
         </div>
-        <div className="flex justify-around text-2xs font-semibold text-gray-600">
+        <div className="flex justify-around text-xs font-medium text-slate-600">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
-            <span>忙碌时间: {serverUtilizationPieData[0].value}%</span>
+            <span>忙碌: {serverUtilizationPieData[0].value}%</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-slate-200" />
-            <span>闲置时间: {serverUtilizationPieData[1].value}%</span>
+            <span>闲置: {serverUtilizationPieData[1].value}%</span>
           </div>
         </div>
       </div>
 
       {/* 3. Wait Time Distribution Histogram with PDF curve overlay */}
-      <div className="md:col-span-3 flex flex-col gap-3 p-5 bg-white border border-gray-100 rounded-2xl shadow-sm">
+      <div className="md:col-span-3 flex flex-col gap-3.5 p-4 bg-white border border-slate-200 rounded-lg shadow-sm">
         <div className="flex justify-between items-center">
-          <div className="flex items-center gap-1.5">
-            <BarChart3 className="w-4 h-4 text-indigo-600" />
-            <h3 className="text-sm font-bold text-gray-800 flex items-center gap-2">
-              <span>顾客排队等待时间直方图 (分布规律与理论曲线)</span>
-              <span className="px-1.5 py-0.5 text-[9px] rounded-full font-bold bg-indigo-50 border border-indigo-100 text-indigo-700">
-                理论 PDF 拟合
-              </span>
-            </h3>
-          </div>
-          <span className="text-[10px] text-gray-400 font-mono">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <BarChart3 className="w-4 h-4 text-slate-500" />
+            <span>顾客排队等待时间直方图 (分布规律与理论曲线)</span>
+            <span className="px-1.5 py-0.5 text-[9px] rounded font-bold bg-indigo-50 border border-indigo-100 text-indigo-700 normal-case tracking-normal">
+              理论 PDF 拟合
+            </span>
+          </h3>
+          <span className="text-[10px] text-slate-400 font-mono">
             M/M/c 稳态理论 VS 仿真离散轨迹
           </span>
         </div>
@@ -359,10 +357,10 @@ export const LiveCharts: React.FC<Props> = ({
             </ComposedChart>
           </ResponsiveContainer>
         </div>
-        <div className="flex justify-between items-center text-3xs text-gray-400">
-          <span>* 绿色：低等待（极速处理）；红色：超长等待（拥塞反馈）。</span>
-          <span className="font-medium text-indigo-600 font-mono bg-indigo-50/50 px-2 py-0.5 rounded border border-indigo-100/50">
-            紫线：基于埃尔朗 C (Erlang-C) 积分或实测均值构建的稳态 PDF 函数拟合轨迹
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-[10px] text-slate-400 border-t border-slate-100 pt-2.5 px-0.5">
+          <span>* 绿色：极速处理（低等待）；蓝色：常态排队；红色：高拥堵（超长等待）。</span>
+          <span className="font-mono bg-indigo-50/50 px-2 py-0.5 rounded border border-indigo-100/50 text-indigo-700">
+            * 紫线：基于稳态 Erlang-C 积分或分布函数拟合的理论概率密度曲线
           </span>
         </div>
       </div>

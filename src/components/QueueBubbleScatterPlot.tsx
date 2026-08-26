@@ -126,34 +126,27 @@ export const QueueBubbleScatterPlot: React.FC<Props> = ({
 
   return (
     <div className="flex flex-col gap-3.5 p-4 bg-white border border-slate-200 rounded-lg shadow-sm">
-      {/* Title & Metadata */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-        <div className="flex items-center gap-2">
-          <TrendingUp className="w-5 h-5 text-indigo-600" />
-          <div>
-            <h3 className="text-sm font-black text-slate-800">
-              顾客等待时间与队列长度三维关联图 (Association Bubble Chart)
-            </h3>
-            <p className="text-[10px] text-slate-400">
-              探究“到达时队列拥挤度”（Y轴）与“实际等待时间”（气泡大小/颜色）的非线性因果映射
-            </p>
-          </div>
-        </div>
-        <Sparkles className="w-4 h-4 text-amber-500 hidden sm:block animate-pulse" />
+      {/* Title */}
+      <div className="flex items-center justify-between">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+          <TrendingUp className="w-4 h-4 text-slate-500" />
+          顾客等待与队列关联图 (Association Bubble Chart)
+        </h3>
+        <Sparkles className="w-3.5 h-3.5 text-amber-500 hidden sm:block" />
       </div>
 
       {/* Interactive Toolbar Filter */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-xs">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-xs">
+        <div className="flex items-center gap-1.5">
           <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" />
-          <span className="font-bold text-slate-600">筛选视图:</span>
+          <span className="font-bold text-slate-600 text-xs">筛选视图:</span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* Priority filter */}
           <div className="flex items-center gap-1.5">
-            <span className="text-slate-500 font-medium">优先级:</span>
-            <div className="flex bg-slate-200 p-0.5 rounded-md text-[11px] border border-slate-200">
+            <span className="text-slate-500 text-xs font-medium">优先级:</span>
+            <div className="flex bg-slate-200 p-0.5 rounded-md text-[10px] border border-slate-200">
               {[
                 { label: "全部", val: 0 },
                 { label: "高", val: 1 },
@@ -178,7 +171,7 @@ export const QueueBubbleScatterPlot: React.FC<Props> = ({
           <span className="text-slate-200">|</span>
 
           {/* Toggle dropped customers */}
-          <label className="flex items-center gap-1.5 font-medium text-slate-600 cursor-pointer select-none">
+          <label className="flex items-center gap-1.5 font-medium text-slate-600 text-xs cursor-pointer select-none">
             <input
               type="checkbox"
               checked={showDropped}
@@ -191,7 +184,7 @@ export const QueueBubbleScatterPlot: React.FC<Props> = ({
       </div>
 
       {/* Chart Area */}
-      <div className="h-64 w-full relative mt-1 bg-slate-50/20 border border-slate-100 rounded-xl p-2">
+      <div className="h-64 w-full relative mt-1 bg-slate-50/20 border border-slate-100 rounded-lg p-2">
         {scatterData.length === 0 ? (
           <div className="absolute inset-0 flex items-center justify-center text-xs text-slate-400 italic">
             当前筛选条件下无可用顾客记录数据
@@ -215,7 +208,7 @@ export const QueueBubbleScatterPlot: React.FC<Props> = ({
                 name="到达排队数" 
                 unit="人" 
                 stroke="#94a3b8" 
-                fontSize={10}
+                fontSize={10} 
                 allowDecimals={false}
               />
               <ZAxis 
@@ -242,9 +235,9 @@ export const QueueBubbleScatterPlot: React.FC<Props> = ({
       </div>
 
       {/* Axis & Legend Helper Info */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-3xs text-slate-400 border-t border-slate-100 pt-3 px-1">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-[10px] text-slate-400 border-t border-slate-100 pt-3 px-1">
         <div className="flex flex-wrap gap-2.5 items-center">
-          <strong className="text-slate-500">气泡色谱:</strong>
+          <strong className="text-slate-500 font-bold">气泡色谱:</strong>
           <div className="flex items-center gap-1">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 opacity-80" />
             <span>极速 (Wq &lt; 2s)</span>
@@ -267,7 +260,7 @@ export const QueueBubbleScatterPlot: React.FC<Props> = ({
           </div>
         </div>
         <span className="font-mono bg-indigo-50/50 px-2 py-0.5 rounded border border-indigo-100/50 text-indigo-700">
-          * 气泡半径大小与“实际等待秒数”成单调递增比例正相关
+          * 气泡半径大小与“实际等待秒数”成正相关
         </span>
       </div>
     </div>
